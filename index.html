@@ -292,15 +292,22 @@ nav {
 .pillars p{font-size:15px;color:#55554a}
 /* Menu */
 #menu{background:#fff}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.tab{padding:10px 20px;border-radius:99px;background:var(--cream);color:var(--g);font-weight:600;font-size:14px;transition:.2s}
-.tab.on,.tab:hover{background:var(--g);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.menu-browser{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}
+.menu-content{min-width:0}
+.menu-search{display:block;margin:0 0 18px;font-weight:700;color:var(--g)}
+.menu-search span{display:block;margin-bottom:6px}
+.menu-search input{width:100%;padding:12px 16px;border:1px solid #1f3d2b40;border-radius:12px;background:#fff;color:var(--ink)}
+.menu-search input::placeholder{color:#77776c}
+.menu-status{min-height:24px;margin:-12px 0 18px;color:#55554a;font-size:14px}
+.tabs{position:sticky;top:104px;display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 120px);overflow-y:auto;padding:6px;background:#f7f7f5;border-radius:14px}
+.tab{width:100%;padding:12px 14px;border-radius:10px;background:transparent;color:var(--g);font-weight:600;font-size:14px;text-align:left;transition:.2s}
+.tab.on,.tab:hover{background:#fff;color:var(--tc)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
 .grid .empty{grid-column:1/-1;text-align:center;padding:32px 0;color:#55554a}
-.card{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #1f3d2b1f;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:4/3}
-.cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cb h3{font-size:18px}
+.card{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #1f3d2b1f;display:flex;flex-direction:row;align-items:stretch}
+.card .ph{width:160px;flex:0 0 160px;aspect-ratio:1}
+.cb{min-width:0;padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:16px}
 .cb p{font-size:14px;color:#55554a}
 .cb small{color:var(--tc);font-weight:600}
 .cb select{padding:8px 10px;border-radius:10px;border:1px solid #0003;background:#fff}
@@ -354,11 +361,12 @@ dialog::backdrop{background:#0007}
 dialog label{display:block;font-weight:600;font-size:14px;margin-top:12px}
 dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #0003;margin-top:4px}
 #sum{white-space:pre-wrap;background:var(--cream);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;font-family:inherit;margin:16px 0;max-height:200px;overflow:auto}
+#mobileCart{display:none}
 /* Animasi scroll */
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){
- section{padding:64px 0}
+ section{padding:48px 0}
  .burger{display:block}
  .links{position:absolute;top:84px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;gap:14px;display:none;border-bottom:1px solid #0002}
  .links.open{display:flex}
@@ -367,6 +375,32 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
  .heroimg{margin:0 auto}
  .fg{grid-template-columns:1fr 1fr}
  .pillars{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ body{padding-bottom:84px}
+ .hero .wrap{gap:20px;padding-top:24px;padding-bottom:24px}
+ .hero h1{font-size:clamp(30px,8vw,40px);margin-bottom:12px}
+ .hero p{font-size:15px;margin-bottom:18px}
+ .heroimg{aspect-ratio:16 / 10;max-height:240px;border-radius:24px}
+ .menu-browser{grid-template-columns:92px minmax(0,1fr);gap:8px}
+ .tabs{top:92px;max-height:calc(100vh - 100px);padding:4px;border-radius:10px}
+ .tab{padding:10px 5px;font-size:10px;line-height:1.25;text-align:center}
+ .card{border-radius:12px}
+ .card>.ph{width:72px;height:80px;flex:0 0 72px;aspect-ratio:auto;border-radius:0;margin:0}
+ .cb{min-width:0;padding:8px;gap:4px}
+ .cb h3{font-size:12px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+ .cb p{font-size:10px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+ .cb small{font-size:10px}
+ .cb select{padding:4px 6px;font-size:11px}
+ .cf{padding-top:2px}
+ .cf b{font-size:12px}
+ .cf .btn{padding:5px 8px;font-size:10px}
+ #mobileCart{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--g);color:#fff;border-radius:16px;box-shadow:0 8px 28px #0003}
+ #mobileCart[hidden]{display:none}
+ #mobileCart .cart-summary{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+ #mobileCart .cart-summary strong{font-size:14px}
+ #mobileCart .cart-summary span{font-size:13px;color:#e3eadf}
+ #mobileCart .btn{flex:0 0 auto;padding:10px 14px;font-size:13px}
 }
 @media(max-width:480px){.nav .btn{padding:10px 14px;font-size:14px}.fg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
@@ -421,9 +455,18 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
       <p class="lead">
         Pilih hidangan favorit, atur jumlah dan catatan pedasnya di keranjang.
       </p>
-      <div class="tabs" id="tabs" role="tablist"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="menu-browser">
+      <div class="tabs" id="tabs" role="tablist" aria-orientation="vertical"></div>
+      <div class="menu-content">
+        <label class="menu-search" id="menuSearch">
+          <span>Cari menu di Semua</span>
+          <input id="menuQuery" type="search" placeholder="Cari nama hidangan..." autocomplete="off">
+        </label>
+        <p class="menu-status" id="menuStatus" role="status" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -499,6 +542,10 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
 </footer>
 
 <div id="ov" data-close></div>
+<button id="mobileCart" class="btn" type="button" data-cart hidden>
+ <span class="cart-summary"><strong id="mobileCount"></strong><span id="mobileTot">Rp 0</span></span>
+ <span>Lihat Keranjang</span>
+</button>
 <aside id="cart" aria-label="Keranjang pesanan">
  <div class="ch"><h3>Pesanan Anda</h3><button data-close aria-label="Tutup keranjang">×</button></div>
  <ul id="items"></ul>
@@ -524,7 +571,6 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
   const CATS = {
     all: "Semua",
     bg: "Aneka Bakar & Goreng",
-    addon: "Add On",
     sesundaan: "Sesundaan",
     sayur: "Sayur",
     spesial: "Spesial Menu",
@@ -600,6 +646,7 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
 
   let cart = {};
   let cat = "all";
+  let menuQuery = "";
 
   function tabs() {
     $("#tabs").innerHTML = Object.entries(CATS)
@@ -608,12 +655,19 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
           `<button class="tab${key === cat ? " on" : ""}" role="tab" aria-selected="${key === cat}" data-k="${key}">${label}</button>`
       )
       .join("");
+    $("#menuSearch").hidden = cat !== "all";
   }
 
   function grid() {
-    const items = M.filter((menu) => cat === "all" || menu.c === cat);
-    $("#grid").innerHTML = items.length
-      ? items.map((menu) => {
+    const query = menuQuery.trim().toLocaleLowerCase("id");
+    const items = M.filter((menu) => {
+      if (cat !== "all" && menu.c !== cat) return false;
+      if (cat !== "all" || !query) return true;
+      return menu.n.toLocaleLowerCase("id").includes(query);
+    });
+    const visibleItems = items;
+    $("#grid").innerHTML = visibleItems.length
+      ? visibleItems.map((menu) => {
         const title = menu.n + (menu.o ? " " + menu.o.join(" / ") : "");
         return `<article class="card">
           <div class="ph" data-e="${menu.e}">
@@ -638,7 +692,12 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
         </article>`;
       })
       .join("")
-      : '<p class="empty">Menu untuk kategori ini segera hadir.</p>';
+      : `<p class="empty">${cat === "all" && query ? "Menu tidak ditemukan. Coba kata kunci lain." : "Menu untuk kategori ini segera hadir."}</p>`;
+    $("#menuStatus").textContent = cat !== "all"
+      ? ""
+      : query
+        ? `${items.length} menu ditemukan untuk "${menuQuery.trim()}".`
+        : `Menampilkan semua ${items.length} menu. Cari berdasarkan nama hidangan untuk menemukan menu tertentu.`;
   }
 
   function promos() {
@@ -674,6 +733,9 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
 
     $("#cnt").textContent = count;
     $("#cnt").hidden = !count;
+    $("#mobileCount").textContent = `${count} item`;
+    $("#mobileTot").textContent = $("#tot").textContent = rp(total);
+    $("#mobileCart").hidden = !count;
     $("#items").innerHTML = items.length
       ? items
           .map(
@@ -736,6 +798,8 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
 
     if (target.dataset.k) {
       cat = target.dataset.k;
+      menuQuery = "";
+      $("#menuQuery").value = "";
       tabs();
       grid();
     } else if (target.dataset.add) {
@@ -767,6 +831,11 @@ dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;borde
     if (event.target.dataset.note) {
       cart[event.target.dataset.note].t = event.target.value;
     }
+  });
+
+  $("#menuQuery").addEventListener("input", () => {
+    menuQuery = $("#menuQuery").value;
+    grid();
   });
 
   document.addEventListener("keydown", (event) => {

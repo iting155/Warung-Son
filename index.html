@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Son | Masakan Rumahan Nusantara</title>
+<meta name="description" content="Warung Son menyajikan masakan rumahan nusantara dengan rempah autentik, Baru dimasak saat dipesan. Pesan langsung lewat website atau WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+:root {
+  --g: #1f3d2b;
+  --g2: #15291d;
+  --cream: #f5eddc;
+  --sand: #ebe0c8;
+  --tc: #b9552f;
+  --gold: #c79a3b;
+  --wood: #6b4a2f;
+  --ink: #23231d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 88px 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  color: var(--g);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 12px;
+}
+
+.lead {
+  max-width: 560px;
+  color: #55554a;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.btn-p {
+  background: var(--g);
+  color: #fff;
+}
+
+.btn-p:hover {
+  background: var(--g2);
+}
+
+.btn-o {
+  border: 2px solid var(--g);
+  color: var(--g);
+  background: transparent;
+}
+
+.btn-o:hover {
+  background: var(--g);
+  color: #fff;
+}
+
+.btn-t {
+  background: var(--tc);
+  color: #fff;
+}
+
+.btn-t:hover {
+  background: #9c4525;
+}
+
+.ph {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--sand), #d9c7a0);
+  display: grid;
+  place-items: center;
+}
+
+.ph::before {
+  content: attr(data-e);
+  font-size: 54px;
+  position: absolute;
+}
+
+.ph img {
+  position: relative;
+}
+/* Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #0001;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.links a:hover {
+  color: var(--tc);
+}
+
+.nav-r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.burger {
+  display: none;
+  background: none;
+  font-size: 26px;
+  color: var(--g);
+  line-height: 1;
+}
+
+#cnt {
+  background: var(--gold);
+  color: var(--g2);
+  border-radius: 99px;
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+/* Hero */
+.hero {
+  padding: 0;
+  background: var(--cream);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+  min-height: calc(100vh - 84px);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5.2vw, 60px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 520px;
+  color: #44443a;
+  margin-bottom: 28px;
+}
+
+.ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroimg {
+  aspect-ratio: 4 / 5;
+  max-height: 640px;
+  margin-left: auto;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 240px 240px 24px 24px;
+  box-shadow: 0 30px 60px -30px #1f3d2b99;
+}
+
+.heroimg img {
+  position: absolute;
+  inset: 0;
+  object-position: center 65%;
+}
+
+.hero .wrap > * {
+  animation: up 0.8s both;
+}
+
+.hero .wrap > *:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+/* Cerita */
+#tentang .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.story-img{aspect-ratio:1;border-radius:24px 24px 120px 24px}
+.story-img img{position:absolute;inset:0;object-position:center 75%}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:8px}
+.pillars h3{font-size:17px;margin-bottom:4px}
+.pillars p{font-size:15px;color:#55554a}
+/* Menu */
+#menu{background:#fff}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{padding:10px 20px;border-radius:99px;background:var(--cream);color:var(--g);font-weight:600;font-size:14px;transition:.2s}
+.tab.on,.tab:hover{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.grid .empty{grid-column:1/-1;text-align:center;padding:32px 0;color:#55554a}
+.card{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #1f3d2b1f;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3}
+.cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:18px}
+.cb p{font-size:14px;color:#55554a}
+.cb small{color:var(--tc);font-weight:600}
+.cb select{padding:8px 10px;border-radius:10px;border:1px solid #0003;background:#fff}
+.cf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.cf b{color:var(--wood);font-size:17px}
+.cf .btn{padding:9px 16px;font-size:14px}
+/* Promo */
+#promo{background:var(--g);color:#fff}
+#promo h2{color:#fff}#promo .lead{color:#d8e2da}
+.promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.pr{background:var(--cream);color:var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.pr h3{font-size:22px}
+.pr p{color:#55554a;font-size:15px}
+.pr s{color:#8a8a7c;font-size:14px}
+.pr .cf b{font-size:24px;color:var(--tc)}
+/* Lokasi */
+#lokasi{background:var(--cream)}
+.locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:28px}
+.loc{background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.loc h3{font-size:20px}
+.loc .btn{margin-top:12px}
+.fac{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.fac li{background:#fff;border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px;color:var(--g)}
+.fac li::before{content:"✓ ";color:var(--tc)}
+/* Footer */
+footer{background:var(--g2);color:#cfd9d1;padding:56px 0 28px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer .logo{margin-bottom:10px}
+footer .logo img{width:190px;filter:brightness(0) invert(1)}
+footer h3{color:#fff;font-size:15px;margin-bottom:10px}
+footer a:hover{color:var(--gold)}
+.copy{border-top:1px solid #fff2;margin-top:36px;padding-top:20px;font-size:13px}
+/* Keranjang */
+#ov{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+body.open #ov{opacity:1;pointer-events:auto}body.open #cart{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #0001}
+.ch h3{font-size:20px}
+.ch button{background:none;font-size:28px;line-height:1;color:var(--g)}
+#items{list-style:none;padding:8px 22px;overflow:auto;flex:1}
+#items li{padding:14px 0;border-bottom:1px solid #0001;display:flex;flex-direction:column;gap:8px}
+#items input{padding:9px 12px;border-radius:10px;border:1px solid #0003;width:100%;font-size:14px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--g);font-weight:800}
+.empty{align-items:center;text-align:center;padding:48px 0!important;color:#55554a;border:0!important}
+#foot{padding:18px 22px;border-top:1px solid #0001;display:flex;flex-direction:column;gap:10px}
+#foot .r{font-weight:800;font-size:18px;margin-bottom:4px}
+dialog{border:0;border-radius:22px;padding:26px;width:min(460px,92%);margin:auto}
+dialog::backdrop{background:#0007}
+dialog label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+dialog input{display:block;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #0003;margin-top:4px}
+#sum{white-space:pre-wrap;background:var(--cream);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;font-family:inherit;margin:16px 0;max-height:200px;overflow:auto}
+/* Animasi scroll */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+ section{padding:64px 0}
+ .burger{display:block}
+ .links{position:absolute;top:84px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;gap:14px;display:none;border-bottom:1px solid #0002}
+ .links.open{display:flex}
+ .hero .wrap,#tentang .wrap{grid-template-columns:1fr;gap:32px}
+ .hero .wrap{min-height:0;padding-top:32px}
+ .heroimg{margin:0 auto}
+ .fg{grid-template-columns:1fr 1fr}
+ .pillars{grid-template-columns:1fr}
+}
+@media(max-width:480px){.nav .btn{padding:10px 14px;font-size:14px}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap nav">
+  <a class="logo" href="#home" aria-label="Warung Son, beranda"><img src="logo-warung-son.png" alt="Warung Son — Masakan Indonesia"></a>
+  <div class="links" id="links">
+   <a href="#home">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Tentang Warung Son</a><a href="#lokasi">Lokasi</a><a href="#promo">Promo</a>
+  </div>
+  <div class="nav-r">
+   <button class="btn btn-t" data-cart>Pesan Sekarang <span id="cnt" hidden>0</span></button>
+   <button class="burger" id="burger" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>Cita rasa rumahan Nusantara, selalu dimasak segar saat dipesan.</h1>
+   <p>Berdiri sejak 2017, Warung Son hadir membawa kehangatan masakan rumahan Indonesia dengan racikan bumbu rempah pilihan. Kami mengutamakan kebersihan di setiap proses pengolahan, kualitas bahan baku segar, serta harga yang tetap bersahabat untuk dinikmati bersama keluarga maupun kerabat setiap hari.</p>
+   <div class="ctas"><a class="btn btn-p" href="#menu">Lihat Menu</a><button class="btn btn-o" data-cart>Pesan Langsung</button></div>
+  </div>
+  <div class="ph heroimg" data-e="🍗"><img src="suasana-warung-son-malam.jpg" alt="Suasana Warung Son pada malam hari" onerror="this.remove()"></div>
+ </div>
+</header>
+
+<section id="tentang">
+ <div class="wrap">
+  <div class="ph story-img rv" data-e="🌿"><img src="hidangan-warung-son.jpg" alt="Hidangan ayam dan sambal Warung Son" loading="lazy" onerror="this.remove()"></div>
+  <div class="rv">
+   <h2>Masakan nusantara, Dimasak dengan sepenuh hati</h2>
+   <p class="lead">Warung Son berawal dari komitmen sederhana: menyajikan hidangan yang selalu kami banggakan untuk dinikmati bersama keluarga. Sejak 2017, dapur kami konsisten menjaga keaslian dan kejujuran rasa masakan Indonesia di setiap sajian.</p>
+   <div class="pillars">
+    <div><h3>Rempah Segar Pilihan</h3><p>Setiap bumbu dipilih dari bahan segar dan diracik langsung di dapur kami, menjaga kekayaan aroma rempah asli tanpa bumbu instan.</p></div>
+    <div><h3>Resep Autentik</h3><p>Setiap hidangan diolah menggunakan takaran bumbu warisan yang telah teruji, menghadirkan karakter rasa masakan rumahan Indonesia yang kaya dan konsisten.</p></div>
+    <div><h3>Dimasak Segar Saat Dipesan</h3><p>Setiap hidangan baru diolah begitu pesanan masuk, memastikan sajian tiba di meja dalam kondisi hangat dengan cita rasa terbaik.</p></div>
+    <div><h3>Harga Bersahabat</h3><p>Porsi yang pas dengan harga terjangkau, ideal untuk santap harian maupun momen kebersamaan bersama keluarga dan rekan.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Menu</h2>
+      <p class="lead">
+        Pilih hidangan favorit, atur jumlah dan catatan pedasnya di keranjang.
+      </p>
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="promo">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Promo dan paket hemat</h2>
+      <p class="lead">
+        Lebih hemat untuk makan siang sendiri, berdua, atau sekeluarga.
+      </p>
+    </div>
+    <div class="promos rv" id="promos"></div>
+  </div>
+</section>
+
+<section id="lokasi">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Lokasi Warung Son</h2>
+      <p class="lead">
+        Mampir untuk makan di tempat, atau hubungi kami untuk pesanan katering
+        dan kotakan.
+      </p>
+    </div>
+
+    <!-- GANTI alamat dan jam operasional di bawah dengan data cabang yang sebenarnya -->
+    <div class="locs rv">
+      <div class="loc">
+        <h3>Warung Son Bekasi Selatan</h3>
+        <p>Jl. Raya Contoh No. 12, Bekasi Selatan, Kota Bekasi</p>
+        <p><b>Buka setiap hari</b><br>10.00 – 22.00 WIB</p>
+        <a
+          class="btn btn-p"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Warung+Son+Bekasi+Selatan"
+        >
+          Buka di Google Maps
+        </a>
+      </div>
+      <div class="loc">
+        <h3>Warung Son Bekasi Barat</h3>
+        <p>Jl. Contoh Raya No. 8, Bekasi Barat, Kota Bekasi</p>
+        <p><b>Buka setiap hari</b><br>10.00 – 22.00 WIB</p>
+        <a
+          class="btn btn-p"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Warung+Son+Bekasi+Barat"
+        >
+          Buka di Google Maps
+        </a>
+      </div>
+    </div>
+    <ul class="fac rv">
+      <li>Dine-in nyaman</li>
+      <li>Parkir luas</li>
+      <li>Terima pesanan katering dan kotakan</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><div class="logo"><img src="logo-warung-son.png" alt="Warung Son — Masakan Indonesia"></div><p>Masakan rumahan Nusantara, dimasak segar saat dipesan.</p></div>
+   <div><h3>Kontak</h3><a id="waLink" target="_blank" rel="noopener" href="#">WhatsApp: +62 818-0413-2017</a></div>
+   <div><h3>Jam operasional</h3><p>Setiap hari<br>10.00 – 23.00 WIB</p></div>
+   <div><h3>Ikuti kami</h3><a href="https://www.instagram.com/waroengsonjatiasih?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@waroengn2?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+  <p class="copy">© 2026 Warung Son. Semua hak dilindungi.</p>
+ </div>
+</footer>
+
+<div id="ov" data-close></div>
+<aside id="cart" aria-label="Keranjang pesanan">
+ <div class="ch"><h3>Pesanan Anda</h3><button data-close aria-label="Tutup keranjang">×</button></div>
+ <ul id="items"></ul>
+ <div id="foot" hidden>
+  <div class="r"><span>Total</span><span id="tot">Rp 0</span></div>
+  <button class="btn btn-t" id="wa">Pesan via WhatsApp</button>
+  <button class="btn btn-o" id="web">Checkout Web</button>
+ </div>
+</aside>
+
+<dialog id="co">
+ <h3>Ringkasan pesanan</h3>
+ <label>Nama<input id="nm" autocomplete="name"></label>
+ <label>Alamat atau nomor meja<input id="ad"></label>
+ <pre id="sum"></pre>
+ <div class="r"><button class="btn btn-p" id="copy">Salin pesanan</button><button class="btn btn-o" id="x">Tutup</button></div>
+</dialog>
+
+<script>
+  const WA = "6281804132017"; // Format internasional tanpa tanda + atau spasi.
+
+  // Harga dan foto contoh: sesuaikan dengan menu dan foto asli Anda
+  const CATS = {
+    all: "Semua",
+    bg: "Aneka Bakar & Goreng",
+    addon: "Add On",
+    sesundaan: "Sesundaan",
+    sayur: "Sayur",
+    spesial: "Spesial Menu",
+    ikan: "Ikan",
+    "sambal": "Sambal",
+    minuman: "Minuman",
+    addon: "Add On"
+  };
+
+  const SP = ["Tidak pedas", "Pedas ringan", "Pedas sedang", "Pedas nampol"];
+
+  const M = [
+    { id: "ag-mini", c: "bg", n: "Ayam Geprek Mini", d: "Ayam geprek dengan sambal khas dalam porsi mini.", p: 10000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ag", c: "bg", n: "Ayam Geprek", d: "Ayam goreng geprek dengan sambal khas.", p: 16000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-penyet", c: "bg", n: "Ayam Penyet", d: "Ayam goreng penyet dengan sambal khas.", p: 16000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-penyet", c: "bg", n: "Paket Ayam Penyet", d: "Paket ayam penyet lengkap untuk makan lebih puas.", p: 21000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-kremes", c: "bg", n: "Ayam Kremes", d: "Ayam goreng dengan taburan kremesan renyah.", p: 16000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-kremes", c: "bg", n: "Paket Ayam Kremes", d: "Paket ayam kremes lengkap untuk makan lebih lengkap.", p: 21000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-kremes-mini", c: "bg", n: "Paket Ayam Kremes Mini", d: "Paket ayam kremes mini dalam porsi lebih ringan.", p: 15000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-kremes-1-ekor", c: "bg", n: "Ayam Kremes 1 Ekor (potong 8)", d: "Ayam kremes utuh, dipotong 8 bagian untuk disantap bersama.", p: 50000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-rica-rica", c: "bg", n: "Ayam Rica Rica", d: "Ayam dengan bumbu rica rica yang gurih dan pedas.", p: 18000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-rica-rica", c: "bg", n: "Paket Ayam Rica Rica", d: "Paket ayam rica rica lengkap untuk makan lebih puas.", p: 22000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-saus-padang", c: "bg", n: "Ayam Saus Padang", d: "Ayam dengan saus Padang gurih, pedas, dan kaya rempah.", p: 19000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-saus-padang", c: "bg", n: "Paket Ayam Saus Padang", d: "Paket ayam saus Padang lengkap untuk makan lebih lengkap.", p: 23000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "ayam-saus-tiram", c: "bg", n: "Ayam Saus Tiram", d: "Ayam dengan saus tiram yang gurih dan lezat.", p: 19000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ayam-saus-tiram", c: "bg", n: "Paket Ayam Saus Tiram", d: "Paket ayam saus tiram lengkap untuk makan lebih puas.", p: 23000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "pecak-ayam", c: "bg", n: "Pecak Ayam", d: "Ayam pecak dengan bumbu khas yang segar dan aromatik.", p: 18000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-pecak-ayam", c: "bg", n: "Paket Pecak Ayam", d: "Paket pecak ayam lengkap untuk makan lebih lengkap.", p: 22000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ag", c: "bg", n: "Paket Ayam Geprek", d: "Paket ayam geprek untuk makan lebih lengkap.", p: 21000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "paket-ag-mini", c: "bg", n: "Paket Ayam Geprek Mini", d: "Paket ayam geprek mini untuk makan lebih lengkap.", p: 16000, e: "🍗", i: "photo-1598103442097-8b74394b95c6" },
+    { id: "indomie-ag", c: "bg", n: "Indomie Ayam Geprek", d: "Indomie dengan ayam geprek dan sambal khas.", p: 17000, e: "🍜", i: "photo-1512058564366-18510be2db19" },
+    { id: "nasi-goreng-telur", c: "spesial", n: "Nasi Goreng Telur", d: "Nasi goreng dengan telur.", p: 14000, e: "🍳", i: "photo-1512058564366-18510be2db19" },
+    { id: "nasi-goreng-ayam-sosis-bakso", c: "spesial", n: "Nasi Goreng Ayam + Sosis/Bakso", d: "Nasi goreng dengan ayam dan pilihan sosis atau bakso.", p: 16000, e: "🍳", i: "photo-1512058564366-18510be2db19" },
+    { id: "nasi-goreng-ayam-sosis-bakso-telur", c: "spesial", n: "Nasi Goreng Ayam Sosis/Bakso + Telur Ceplok/Dadar", d: "Nasi goreng dengan ayam, sosis atau bakso, serta telur ceplok atau dadar.", p: 21000, e: "🍳", i: "photo-1512058564366-18510be2db19" },
+    { id: "nasi-goreng-ati-ampela", c: "spesial", n: "Nasi Goreng Ati Ampela", d: "Nasi goreng dengan ati ampela.", p: 22000, e: "🍳", i: "photo-1512058564366-18510be2db19" },
+    { id: "mie-goreng-telur", c: "spesial", n: "Mie Goreng Telur", d: "Mie goreng dengan telur.", p: 14000, e: "🍜", i: "photo-1512058564366-18510be2db19" },
+    { id: "mie-goreng-ayam-sosis-bakso", c: "spesial", n: "Mie Goreng Ayam + Sosis/Bakso", d: "Mie goreng dengan ayam dan pilihan sosis atau bakso.", p: 16000, e: "🍜", i: "photo-1512058564366-18510be2db19" },
+    { id: "mie-goreng-ayam-sosis-bakso-telur", c: "spesial", n: "Mie Goreng Ayam + Sosis/Bakso + Telur Ceplok/Dadar", d: "Mie goreng dengan ayam, sosis atau bakso, serta telur ceplok atau dadar.", p: 21000, e: "🍜", i: "photo-1512058564366-18510be2db19" },
+    { id: "mie-goreng-ati-ampela", c: "spesial", n: "Mie Goreng Ati Ampela", d: "Mie goreng dengan ati ampela.", p: 22000, e: "🍜", i: "photo-1512058564366-18510be2db19" },
+    { id: "tempe-tahu", c: "all", n: "Tempe/Tahu", d: "Tempe atau tahu sebagai lauk tambahan.", p: 2000, e: "🍽️", i: "photo-1547592180-85f173990554" },
+    { id: "mendoan", c: "all", n: "Tempe/Tahu Mendoan", d: "Tempe atau tahu mendoan sebagai lauk tambahan.", p: 3000, e: "🍽️", i: "photo-1547592180-85f173990554" },
+    { id: "keju", c: "addon", n: "Keju", d: "Tambahan keju untuk menu pilihan Anda.", p: 5000, e: "🧀", i: "photo-1486297678162-eb2a19b0a32d" },
+    { id: "telur-dadar", c: "addon", n: "Telur Dadar", d: "Telur dadar sebagai lauk tambahan.", p: 5000, e: "🍳", i: "photo-1525351484163-7529414344d8" },
+    { id: "nasi", c: "addon", n: "Nasi", d: "Nasi putih hangat.", p: 5000, e: "🍚", i: "photo-1512058564366-18510be2db19" },
+    { id: "sambal-cabe-ijo", c: "sambal", n: "Sambal Cabe Ijo", d: "Sambal cabe ijo sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-korek", c: "sambal", n: "Sambal Korek", d: "Sambal korek sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-goreng-terasi", c: "sambal", n: "Sambal Goreng Terasi", d: "Sambal goreng terasi sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-terasi-mentah", c: "sambal", n: "Sambal Terasi Mentah", d: "Sambal terasi mentah sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-bawang-geprek", c: "sambal", n: "Sambal Bawang Geprek", d: "Sambal bawang geprek sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-marah", c: "sambal", n: "Sambal Marah", d: "Sambal marah sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-dadak-orek", c: "sambal", n: "Sambal Dadak Orek", d: "Sambal dadak orek sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-kecap", c: "sambal", n: "Sambal Kecap", d: "Sambal kecap sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-seruit", c: "sambal", n: "Sambal Seruit", d: "Sambal seruit sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-tempe", c: "sambal", n: "Sambal Tempe", d: "Sambal tempe sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-dabu-dabu", c: "sambal", n: "Sambal Dabu-Dabu", d: "Sambal dabu-dabu sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-pecak", c: "sambal", n: "Sambal Pecak", d: "Sambal pecak sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-kemangi", c: "sambal", n: "Sambal Kemangi", d: "Sambal kemangi sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" },
+    { id: "sambal-cibiuk", c: "sambal", n: "Sambal Cibiuk", d: "Sambal cibiuk sebagai pelengkap hidangan.", p: 5000, e: "🌶️", i: "photo-1596040033229-a9821ebd058d" }
+  ];
+
+  const PR = [
+    { id: "p1", n: "Paket Makan Siang Hemat", d: "Nasi + Ayam Bakar + Es Teh Manis. Cocok untuk makan siang sendiri.", p: 35000, x: 45000 },
+    { id: "p2", n: "Paket Seafood Berdua", d: "Ikan Bakar + Cumi Mercon + 2 Nasi + 2 Es Jeruk Peras.", p: 109000, x: 127000 },
+    { id: "p3", n: "Paket Rame-Rame Keluarga", d: "4 Ayam Bakar + Ikan Bakar + Sayur Asem + Tumis Kangkung + Sambal + 4 Nasi + 4 Es Teh. Untuk 4–5 orang.", p: 239000, x: 263000 }
+  ];
+
+  const rp = (n) => "Rp " + n.toLocaleString("id-ID");
+  const $ = (selector) => document.querySelector(selector);
+  const esc = (value) =>
+    value.replace(/[&<>"]/g, (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]
+    );
+
+  let cart = {};
+  let cat = "all";
+
+  function tabs() {
+    $("#tabs").innerHTML = Object.entries(CATS)
+      .map(
+        ([key, label]) =>
+          `<button class="tab${key === cat ? " on" : ""}" role="tab" aria-selected="${key === cat}" data-k="${key}">${label}</button>`
+      )
+      .join("");
+  }
+
+  function grid() {
+    const items = M.filter((menu) => cat === "all" || menu.c === cat);
+    $("#grid").innerHTML = items.length
+      ? items.map((menu) => {
+        const title = menu.n + (menu.o ? " " + menu.o.join(" / ") : "");
+        return `<article class="card">
+          <div class="ph" data-e="${menu.e}">
+            <img src="https://images.unsplash.com/${menu.i}?auto=format&fit=crop&w=600&q=70" alt="${title}" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="cb">
+            <h3>${title}</h3>
+            <p>${menu.d}</p>
+            ${menu.s != null ? `<small>${SP[menu.s]}</small>` : ""}
+            ${
+              menu.o
+                ? `<select aria-label="Pilihan ${menu.n}">
+                    ${menu.o.map((option) => `<option>${option}</option>`).join("")}
+                  </select>`
+                : ""
+            }
+            <div class="cf">
+              <b>${rp(menu.p)}</b>
+              <button class="btn btn-p" data-add="${menu.id}">+ Tambah</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("")
+      : '<p class="empty">Menu untuk kategori ini segera hadir.</p>';
+  }
+
+  function promos() {
+    $("#promos").innerHTML = PR
+      .map(
+        (promo) => `<div class="pr">
+          <h3>${promo.n}</h3>
+          <p>${promo.d}</p>
+          <div class="cf">
+            <div><s>${rp(promo.x)}</s><br><b>${rp(promo.p)}</b></div>
+            <button class="btn btn-t" data-pr="${promo.id}">+ Tambah</button>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function add(key, name, price, button) {
+    (cart[key] = cart[key] || { n: name, p: price, q: 0, t: "" }).q++;
+    draw();
+
+    if (button) {
+      button.dataset.t = button.dataset.t || button.textContent;
+      button.textContent = "Ditambah ✓";
+      setTimeout(() => (button.textContent = button.dataset.t), 900);
+    }
+  }
+
+  function draw() {
+    const items = Object.entries(cart);
+    const count = items.reduce((total, [, item]) => total + item.q, 0);
+    const total = items.reduce((sum, [, item]) => sum + item.q * item.p, 0);
+
+    $("#cnt").textContent = count;
+    $("#cnt").hidden = !count;
+    $("#items").innerHTML = items.length
+      ? items
+          .map(
+            ([key, item]) => `<li>
+              <div class="r">
+                <b>${item.n}</b>
+                <span>${rp(item.p * item.q)}</span>
+              </div>
+              <div class="qty">
+                <button data-q="${key}" data-d="-1" aria-label="Kurangi">−</button>
+                <span>${item.q}</span>
+                <button data-q="${key}" data-d="1" aria-label="Tambah">+</button>
+              </div>
+              <input
+                data-note="${key}"
+                value="${esc(item.t)}"
+                placeholder="Catatan, mis. pedas sedang, paha atas"
+                aria-label="Catatan untuk ${item.n}"
+              >
+            </li>`
+          )
+          .join("")
+      : `<li class="empty">
+          Keranjang masih kosong.<br>
+          Pilih menu favorit Anda dulu.<br>
+          <a class="btn btn-p" href="#menu" data-close>Lihat Menu</a>
+        </li>`;
+
+    $("#tot").textContent = rp(total);
+    $("#foot").hidden = !items.length;
+  }
+
+  function order(extra = "") {
+    const items = Object.values(cart);
+    const lines = items
+      .map(
+        (item) =>
+          `- ${item.q}x ${item.n} (${rp(item.p * item.q)})${item.t ? " | catatan: " + item.t : ""}`
+      )
+      .join("\n");
+    const total = items.reduce((sum, item) => sum + item.q * item.p, 0);
+
+    return "Halo Warung Son, saya mau pesan:\n" +
+      lines +
+      "\n\nTotal: " +
+      rp(total) +
+      extra;
+  }
+
+  const open = () => {
+    document.body.classList.add("open");
+    draw();
+  };
+
+  const close = () => document.body.classList.remove("open");
+
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("button,a,[data-close]");
+    if (!target) return;
+
+    if (target.dataset.k) {
+      cat = target.dataset.k;
+      tabs();
+      grid();
+    } else if (target.dataset.add) {
+      const menu = M.find((item) => item.id === target.dataset.add);
+      const select = target.closest(".card").querySelector("select");
+      const option = select ? select.value : "";
+      add(menu.id + option, menu.n + (option ? " " + option : ""), menu.p, target);
+    } else if (target.dataset.pr) {
+      const promo = PR.find((item) => item.id === target.dataset.pr);
+      add(promo.id, promo.n, promo.p, target);
+    } else if (target.dataset.q) {
+      const item = cart[target.dataset.q];
+      item.q += +target.dataset.d;
+      if (item.q < 1) delete cart[target.dataset.q];
+      draw();
+    } else if (target.hasAttribute("data-cart")) {
+      open();
+      $("#links").classList.remove("open");
+    } else if (target.hasAttribute("data-close")) {
+      close();
+    }
+
+    if (target.closest(".links")) {
+      $("#links").classList.remove("open");
+    }
+  });
+
+  document.addEventListener("input", (event) => {
+    if (event.target.dataset.note) {
+      cart[event.target.dataset.note].t = event.target.value;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+
+  $("#burger").onclick = () => {
+    const isOpen = $("#links").classList.toggle("open");
+    $("#burger").setAttribute("aria-expanded", isOpen);
+  };
+
+  $("#wa").onclick = () =>
+    window.open(
+      "https://wa.me/" + WA + "?text=" + encodeURIComponent(order()),
+      "_blank"
+    );
+  $("#waLink").href = "https://wa.me/" + WA;
+
+  // Checkout Web: saat ini hanya ringkasan di sisi browser.
+  // Sambungkan ke backend/pembayaran Anda di fungsi ini.
+  $("#web").onclick = () => {
+    updateSummary();
+    $("#co").showModal();
+  };
+
+  const updateSummary = () => {
+    const name = $("#nm").value ? "\nNama: " + $("#nm").value : "";
+    const address = $("#ad").value ? "\nM eja: " + $("#ad").value : "";
+    $("#sum").textContent = order(name + address);
+  };
+
+  $("#nm").oninput = $("#ad").oninput = updateSummary;
+  $("#x").onclick = () => $("#co").close();
+  $("#copy").onclick = async (event) => {
+    try {
+      await navigator.clipboard.writeText($("#sum").textContent);
+      event.target.textContent = "Tersalin ✓";
+    } catch {
+      event.target.textContent = "Salin manual dari teks di atas";
+    }
+  };
+
+  tabs();
+  grid();
+  promos();
+  draw();
+
+  // Animasi saat scroll
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      }),
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".rv").forEach((element) => observer.observe(element));
+</script>
+</body>
+</html>
